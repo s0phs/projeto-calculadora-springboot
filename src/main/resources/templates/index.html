@@ -2,38 +2,49 @@
 <html lang="pt-BR" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Calculadora</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+
 </head>
 <body>
     <h1>Calculadora Spring Boot</h1>
     <form th:action="@{/calcular}" method="post">
         <div>
             <label>Valor 1</label>
-            <input type="text" name="valor1" placeholder="Ex: 40.5" required>
+            <input type="text" name="valor1" placeholder="Ex: 40.5" th:value="${valor1}">
         </div>
 
         <div>
             <label>Valor 2</label>
-            <input type="text" name="valor2" placeholder="Ex: 20.0" required>
+            <input type="text" name="valor2" placeholder="Ex: 20.0" th:value="${valor2}">
         </div>
 
         <fieldset> <!--fieldset pra criar o contorno em volta-->
             <legend>Escolha uma operação</legend>
             <!--precisam ter o mesmo name para só deixar marcar uma opção, usa value para diferenciar-->
-            <label><input type="radio" name="operacao" value="soma">Soma</label>
+            <label><input type="radio" name="operacao" value="soma" checked>Soma</label>
 
-            <label><input type="radio" name="operacao" value="subtracao">Subtração</label>
+            <label><input type="radio" name="operacao" value="subtracao" th:checked="${operacao} == 'subtracao'">Subtração</label>
 
-            <label><input type="radio" name="operacao" value="multiplicacao">Multiplicação</label>
+            <label><input type="radio" name="operacao" value="multiplicacao" th:checked="${operacao} == 'multiplicacao'">Multiplicação</label>
 
-            <label><input type="radio" name="operacao" value="divisao">Divisão</label>
+            <label><input type="radio" name="operacao" value="divisao" th:checked="${operacao} == 'divisao'">Divisão</label>
         </fieldset>
 
         <button type="submit">Calcular</button>
 
     </form>
 
+    <!--só exibe essa section se a variavel resultado não for null-->
+    <section th:if="${resultado} != null">
+        <h2>Resultado</h2>
+        <p th:text = "${resultado}"></p>
+    </section>
 
+    <section>
+        <h1><p th:text="${erro}"></p></h1>
+    </section>
 
 </body>
 </html>
